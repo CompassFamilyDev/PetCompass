@@ -3,6 +3,7 @@
 ## Notes: Pet collection, map pins, vendors, battle helper, teams and leveling queue in one addon.
 ## Notes-deDE: Haustier-Sammlung, Kartenpins, Händler, Kampfhilfe, Teams und Leveling-Queue in einem Addon.
 ## Author: streamontobi
+## Category: CompassFamily
 ## Version: @project-version@
 ## SavedVariables: PetCompassDB
 ## IconTexture: Interface\Icons\INV_Pet_BattlePetTraining
