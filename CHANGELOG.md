@@ -1,5 +1,9 @@
 # PetCompass Changelog
 
+## v1.3 (2026-12-13)
+
+- Small improvements and fixes / Kleine Verbesserungen und Fehlerbehebungen
+
 ## v1.2 (2026-12-11)
 
 ### Pet data / Haustierdaten
