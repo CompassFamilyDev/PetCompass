@@ -10,6 +10,5 @@ ignore:
   - README.md
   - MAINTAINING.md
   - DESCRIPTION.md
-  - UNRELEASED.md
   - VERSION
   - pkgmeta.yaml

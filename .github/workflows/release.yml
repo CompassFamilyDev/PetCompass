@@ -1,6 +1,6 @@
 # Manual release: Actions -> "Release" -> Run workflow.
-# Takes UNRELEASED.md, bumps the version, writes the changelog, tags and
-# uploads the package to CurseForge and GitHub Releases.
+# Bumps the version, writes the changelog from the commit messages
+# ("English || Deutsch"), tags and uploads the package to CurseForge and GitHub Releases.
 name: Release
 
 on:
@@ -21,11 +21,11 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 

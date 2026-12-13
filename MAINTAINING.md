@@ -19,12 +19,12 @@
 |---|---|---|
 | **Pet data** prüft neue/geänderte Haustiere bei Blizzard und übernimmt freigegebene Fundorte | täglich ~6–7 Uhr | nichts – nur wenn sich etwas geändert hat, gibt es automatisch ein Release (v1.x+1) mit Changelog |
 | **Fundorte von Spielern** | wenn jemand ein Issue „Fundorte einreichen“ erstellt | kurz anschauen, Label `approved` setzen – fertig. Der Bot bedankt sich und schließt das Issue |
-| **Eigene Code-Änderungen** | wann du willst | Änderungen in `UNRELEASED.md` eintragen (Englisch / Deutsch), dann Actions → *Release* → *minor* (bzw. *major* bei neuem Content → v2.1) |
+| **Eigene Code-Änderungen** | wann du willst | beim Hochladen eine Commit-Nachricht `English || Deutsch` schreiben, dann Actions → *Release* → *minor* (bzw. *major* bei neuem Content → v2.1) |
 
 ## Versionen und Changelog
 - Schema wie bei MetaCompass: `v<Content>.<Update>` → v1.1, v1.2 … bei neuem Content v2.1.
 - `CHANGELOG.md` = ganze Historie, `RELEASE_NOTES.md` = nur das aktuelle Release – das zeigt CurseForge an.
-- Beides schreibt der Workflow selbst. Du pflegst nur `UNRELEASED.md`.
+- Beides schreibt der Workflow selbst aus den Commit-Nachrichten seit dem letzten Release (`English || Deutsch`). GitHub-Standardtexte wie „Add files via upload“ oder „Update Core.lua“ werden übersprungen; bleibt nichts übrig, steht dort „Kleine Verbesserungen und Fehlerbehebungen“.
 
 ## Leicht im Spiel
 - Haustiernamen, Texte und Händlernamen kommen aus dem Spielclient (in jeder Sprache) – die Datendateien enthalten nur IDs und Koordinaten.
