@@ -1,3 +1,3 @@
-# PetCompass v1.3
+# PetCompass v1.4
 
-- Small improvements and fixes / Kleine Verbesserungen und Fehlerbehebungen
+- Map source hints, share notice and verified exports / Kartenhinweise, Teilen-Hinweis und geprüfte Exporte

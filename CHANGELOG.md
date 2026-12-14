@@ -1,5 +1,9 @@
 # PetCompass Changelog
 
+## v1.4 (2026-12-14)
+
+- Map source hints, share notice and verified exports / Kartenhinweise, Teilen-Hinweis und geprüfte Exporte
+
 ## v1.3 (2026-12-13)
 
 - Small improvements and fixes / Kleine Verbesserungen und Fehlerbehebungen
