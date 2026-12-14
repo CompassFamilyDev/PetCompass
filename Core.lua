@@ -140,6 +140,7 @@ local defaults = {
   journalGroupsFirst = false,
   vendors = {},     -- [npcID] = { name, mapID, x, y, species = { ... } }
   spawns = {},      -- [mapID][speciesID] = { packed points }
+  share = { pending = 0, snooze = 0, installID = 0, seq = 0 },  -- new points learned since the last export
   main = {},
   teams = {},       -- [id] = { name, npcID, npcName, pets = { [slot] = { petID, abilities = {a,b,c}, leveling } } }
   nextTeamID = 1,

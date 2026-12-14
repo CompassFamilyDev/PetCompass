@@ -1,10 +1,12 @@
-# When the maintainer adds the label "approved" to a location submission
-# issue, the export string is stored and merged in the next data run.
+# A new location submission issue is checked automatically (PC3 format,
+# checksum, plausibility, duplicates). Valid exports are stored and merged in
+# the next data run; no manual step. Legacy PC1/PC2 strings still work when
+# the maintainer adds the label "approved".
 name: Accept location submission
 
 on:
   issues:
-    types: [labeled]
+    types: [opened, labeled]
 
 permissions:
   contents: write
@@ -14,7 +16,7 @@ concurrency: release
 
 jobs:
   accept:
-    if: github.event.label.name == 'approved'
+    if: (github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'locations')) || (github.event.action == 'labeled' && github.event.label.name == 'approved')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -28,6 +30,7 @@ jobs:
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_BODY: ${{ github.event.issue.body }}
+          MANUAL: ${{ github.event.action == 'labeled' && '1' || '0' }}
         run: |
           if python tools/accept_submission.py; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
 
@@ -49,6 +52,7 @@ jobs:
             gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "Thanks! Your locations will be part of the next data update. / Danke! Deine Fundorte sind im nächsten Datenupdate dabei."
             gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
           else
-            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "No valid PetCompass export string found. / Kein gültiger PetCompass-Exportstring gefunden."
-            gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label approved
+            REASON=$(cat tools/state/reject_reason.txt 2>/dev/null || echo "No valid PetCompass export string found.")
+            gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "Not accepted: $REASON"
+            gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label approved || true
           fi

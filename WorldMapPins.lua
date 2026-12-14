@@ -60,6 +60,9 @@ function PetCompassWorldMapPinMixin:OnMouseEnter()
   else
     GameTooltip:AddLine(L.MISSING, S.RED[1], S.RED[2], S.RED[3])
   end
+  if s.source and s.source ~= "" then
+    GameTooltip:AddLine(s.source, 0.7, 0.7, 0.55, true)
+  end
   GameTooltip:AddLine(L.WAYPOINT_TIP, 0.5, 0.5, 0.5)
   GameTooltip:AddLine(L.WOWHEAD_TIP, 0.5, 0.5, 0.5)
   GameTooltip:Show()
@@ -253,6 +256,25 @@ local function buildPanel()
   end
   panel.more = S.Text(panel, 9, S.DIM)
 
+  -- wild pets the journal lists for this zone but without a known map point
+  local unloc = CreateFrame("Button", nil, panel)
+  unloc:SetHeight(14)
+  unloc:SetPoint("BOTTOMLEFT", 8, 6)
+  unloc:SetPoint("BOTTOMRIGHT", -8, 6)
+  unloc.text = S.Text(unloc, 9, S.DIM)
+  unloc.text:SetAllPoints()
+  unloc.text:SetJustifyH("LEFT")
+  unloc:SetScript("OnEnter", function(self)
+    if not self.names or #self.names == 0 then return end
+    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+    GameTooltip:AddLine(L.UNLOCATED_TIP, 1, 1, 1, true)
+    for i = 1, math.min(#self.names, 12) do GameTooltip:AddLine(self.names[i], 0.8, 0.8, 0.8) end
+    if #self.names > 12 then GameTooltip:AddLine(L.MORE:format(#self.names - 12), 0.5, 0.5, 0.5) end
+    GameTooltip:Show()
+  end)
+  unloc:SetScript("OnLeave", GameTooltip_Hide)
+  panel.unloc = unloc
+
   function panel:Update()
     if not ns.db then return end
     local mapID = WorldMapFrame:GetMapID()
@@ -292,6 +314,21 @@ local function buildPanel()
     self.more:SetPoint("TOPLEFT", 8, -74 - shown * ROW)
     self.more:SetText(#vendors > MAX_LINES and L.MORE:format(#vendors - MAX_LINES) or "")
     local h = 72 + (#vendors > 0 and (shown * ROW + (#vendors > MAX_LINES and 14 or 4)) or 34)
+
+    local located = ns.Spawns:Get(mapID) or {}
+    local names = {}
+    for _, id in ipairs(list) do
+      local s = C.species[id]
+      if s and s.wild and not located[id] and (not ns.db.map.onlyMissing or C:IsMissing(id)) then
+        names[#names + 1] = s.name
+      end
+    end
+    self.unloc.names = names
+    self.unloc:SetShown(#names > 0)
+    if #names > 0 then
+      self.unloc.text:SetText(L.UNLOCATED:format(#names))
+      h = h + 20
+    end
     self:SetHeight(h)
   end
 end

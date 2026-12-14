@@ -79,6 +79,7 @@ local function recordHere(speciesID)
   local x, y = pos:GetXY()
   if not x or secret(x) then return end
   if Sp:Add(mapID, speciesID, x, y) then
+    if ns.Share then ns.Share:Count(1) end
     ns:Fire("SPAWNS_CHANGED", mapID)
   end
 end
@@ -125,6 +126,14 @@ end
 ---------------------------------------------------------------------------
 -- Export / import:  PC2|mapID:speciesID:p,p,p;...|V|npcID:mapID:x:y:name:sp,sp;...
 ---------------------------------------------------------------------------
+-- checksum shared with tools/accept_submission.py (keep both identical)
+local function checksum(s)
+  local h = 7
+  for i = 1, #s do h = (h * 31 + s:byte(i)) % 1000000007 end
+  return h
+end
+Sp.Checksum = checksum
+
 function Sp:Export()
   local parts = {}
   for mapID, m in pairs(ns.db.spawns) do
@@ -134,12 +143,22 @@ function Sp:Export()
       end
     end
   end
-  return "PC2|" .. table.concat(parts, ";") .. "|V|" .. ns.Vendors:Export()
+  table.sort(parts)
+  local payload = table.concat(parts, ";") .. "|V|" .. ns.Vendors:Export()
+  -- PC3|installID:exportNo:checksum|payload - lets the submission bot tell a
+  -- genuine, unmodified export from a typo, a truncated paste or a duplicate
+  local sh = ns.db.share
+  if not sh.installID or sh.installID == 0 then
+    sh.installID = math.random(100000000, 999999999)
+  end
+  sh.seq = (sh.seq or 0) + 1
+  return ("PC3|%d:%d:%d|%s"):format(sh.installID, sh.seq, checksum(payload), payload)
 end
 
 function Sp:Import(str)
   str = str and strtrim(str) or ""
-  local body, vendors = str:match("^PC2|(.-)|V|(.*)$")
+  local body, vendors = str:match("^PC3|%d+:%d+:%d+|(.-)|V|(.*)$")
+  if not body then body, vendors = str:match("^PC2|(.-)|V|(.*)$") end
   if not body then body = str:match("^PC1|(.*)$") end
   if not body then ns.Print(L.IMPORT_BAD) return end
   local added = vendors and ns.Vendors:Import(vendors) or 0

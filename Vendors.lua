@@ -174,7 +174,9 @@ local function learnVendor()
   if not pos then return end
   local x, y = pos:GetXY()
   if not x or (issecretvalue and issecretvalue(x)) then return end
+  local isNew = ns.db.vendors[npcID] == nil
   ns.db.vendors[npcID] = { name = UnitName("npc"), mapID = mapID, x = x, y = y, species = species }
+  if isNew and ns.Share then ns.Share:Count(1) end
   ns:Fire("SPAWNS_CHANGED", mapID)
 end
 

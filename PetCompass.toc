@@ -33,6 +33,7 @@ Link.lua
 Collection.lua
 Spawns.lua
 Vendors.lua
+Share.lua
 Teams.lua
 Queue.lua
 Zone.lua

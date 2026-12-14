@@ -12,7 +12,7 @@ body:
     id: export
     attributes:
       label: Export string / Exportstring
-      description: Starts with PC2| / Beginnt mit PC2|
+      description: Starts with PC3| / Beginnt mit PC3|
       render: text
     validations:
       required: true

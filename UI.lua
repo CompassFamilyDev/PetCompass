@@ -480,6 +480,7 @@ local function ShowDialog(mode)
   end
   if mode == "export" then
     dialog.hint:SetText(L.EXPORT_HINT)
+    ns.Share:Reset()
     dialog.edit:SetText(ns.Spawns:Export())
     dialog.edit:HighlightText()
     dialog.ok:Hide()
@@ -491,6 +492,8 @@ local function ShowDialog(mode)
   dialog:Show()
   dialog.edit:SetFocus()
 end
+
+ns.ShowDataDialog = ShowDialog
 
 local function BuildMap(page)
   local card = S.Card(page, L.NAV_MAP)
