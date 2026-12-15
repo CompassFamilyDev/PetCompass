@@ -1,5 +1,10 @@
 # PetCompass Changelog
 
+## v1.5 (2026-12-15)
+
+### Pet data / Haustierdaten
+- +15 pet locations in 2 zones / +15 Fundorte in 2 Zonen
+
 ## v1.4 (2026-12-14)
 
 - Map source hints, share notice and verified exports / Kartenhinweise, Teilen-Hinweis und geprüfte Exporte
