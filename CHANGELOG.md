@@ -1,5 +1,9 @@
 # PetCompass Changelog
 
+## v1.6 (2026-12-17)
+
+- Author is now CompassFamilyDev / Autor ist jetzt CompassFamilyDev
+
 ## v1.5 (2026-12-15)
 
 ### Pet data / Haustierdaten

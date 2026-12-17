@@ -1,4 +1,3 @@
-# PetCompass v1.5
+# PetCompass v1.6
 
-### Pet data / Haustierdaten
-- +15 pet locations in 2 zones / +15 Fundorte in 2 Zonen
+- Author is now CompassFamilyDev / Autor ist jetzt CompassFamilyDev
