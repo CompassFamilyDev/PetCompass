@@ -1,38 +1,47 @@
 # PetCompass
 
-**Pet collection, map pins, pet vendors, battle helper, teams and leveling queue — in one lightweight World of Warcraft addon.**
-Part of the Compass family by streamontobi.
+**Pet collection, map pins, pet vendors, battle helper, teams and leveling queue – in one lightweight addon.**<br>
+**Haustier-Sammlung, Kartenpins, Haustierhändler, Kampfhilfe, Teams und Leveling-Queue – in einem schlanken Addon.**
 
-[CurseForge](https://www.curseforge.com/wow/addons/petcompass) · [Submit pet locations](../../issues/new?template=locations.yml) · [Changelog](CHANGELOG.md)
-
-## Features
-- **Overview** – species, level 25 and rare counts, your active team, this zone's pets and your leveling queue
-- **Map pins** – wild pet locations and pet vendors on the minimap and the world map (each optional), click a pin for a waypoint
-- **Pet vendors** – the world map lists missing pets you can buy in that zone; the merchant window marks pets as NEW or x/3
-- **Battle helper** – enemy families, which attack type to use or avoid, NEW/UPGRADE hints
-- **Teams** – save loadouts with abilities, link them to tamers, auto-load or prompt when you target them
-- **Leveling queue** – the next pet is slotted in automatically when one hits 25
-- **Pet journal** – duplicates (2x/3x) grouped into one expandable entry, optionally listed first
-- **All client languages** – pet names and texts come straight from your game client
-
-## Data updates
-Pet data is updated automatically on GitHub and shipped with regular addon updates — the addon never syncs anything while you play.
-New pets from Blizzard are picked up daily; locations come from the community: export them in game (**Map → Export**) and [submit them here](../../issues/new?template=locations.yml).
+World of Warcraft: Midnight · Retail
 
 ---
 
-## Deutsch
-**Haustier-Sammlung, Kartenpins, Haustierhändler, Kampfhilfe, Teams und Leveling-Queue – in einem schlanken WoW-Addon.**
+## Features
 
-- **Übersicht** – Arten, Stufe 25 und Seltene, aktives Team, Haustiere der Zone und Leveling-Queue
-- **Kartenpins** – Fundorte wilder Haustiere und Händler auf Minimap und Weltkarte (einzeln schaltbar), Klick setzt einen Wegpunkt
-- **Haustierhändler** – die Weltkarte listet fehlende Haustiere, die du in der Zone kaufen kannst; das Händlerfenster markiert sie mit NEU oder x/3
-- **Kampfhilfe** – Familien der Gegner, welcher Angriffstyp passt und welcher nicht, NEU-/UPGRADE-Hinweise
-- **Teams** – Teams mit Fähigkeiten speichern, mit Zähmern verknüpfen, beim Anvisieren laden
-- **Leveling-Queue** – erreicht ein Haustier Stufe 25, rückt das nächste automatisch nach
-- **Haustierführer** – doppelte Haustiere als ein aufklappbarer Eintrag, optional zuerst
-- **Alle Client-Sprachen** – Namen und Texte kommen direkt aus deinem Spielclient
+- **Overview**: species, level 25 and rare counts, your active team, the pets of your zone and your leveling queue.
+- **Map pins** for wild pets and pet vendors on the minimap and world map, each can be switched off. Click a pin for a waypoint.
+- **Pet vendors**: the world map lists missing pets you can buy in the zone, the merchant window marks pets as NEW or x/3.
+- **Team suggestions**: target a wild pet or a known tamer and load the best three pets from your collection, abilities included.
+- **Battle helper**: enemy families, which attack type to use or avoid, and which of your pets fits best right now.
+- **Teams** with abilities, linked to tamers and offered or loaded when you target them.
+- **Leveling queue**: when a pet reaches level 25, the next one is slotted in automatically.
+- **Pet journal**: duplicates grouped into one entry, Wowhead links in your language.
+- **All client languages.** Open with `/petc`.
 
-**Datenupdates:** Die Haustierdaten werden auf GitHub automatisch aktualisiert und kommen mit den normalen Addon-Updates. Im Spiel wird nichts dauerhaft synchronisiert. Fundorte kannst du im Spiel exportieren (**Karte → Exportieren**) und [hier einreichen](../../issues/new?template=locations.yml).
+## Data sources
 
-© 2026 streamontobi – All Rights Reserved
+- [Blizzard Battle.net API](https://develop.battle.net) – list of battle pets, checked daily
+- Community – pet locations and vendors. Export yours in game (**Map → Export**) and [submit them here](https://github.com/CompassFamilyDev/PetCompass/issues/new?template=locations.yml).
+- World of Warcraft game client – pet names, sources and texts
+
+Only public data is used. PetCompass is not affiliated with Blizzard Entertainment or Wowhead.
+
+## Installation
+
+Install via [**CurseForge**](https://www.curseforge.com/wow/addons/petcompass) (recommended – updates arrive automatically).
+
+## CompassFamily
+
+PetCompass is part of the CompassFamily, developed by **streamontobi** and **ChriBiss** under the joint name **CompassFamilyDev**.
+
+All projects: [CurseForge](https://www.curseforge.com/members/compassfamilydev/projects) · [GitHub](https://github.com/CompassFamilyDev)
+
+## License
+
+**All Rights Reserved.** See [LICENSE](LICENSE).<br>
+The source is visible for transparency only. Copying, modifying, redistributing or republishing this addon or parts of it is not permitted without written permission of the authors.
+
+---
+
+© 2026 CompassFamilyDev (streamontobi & ChriBiss)

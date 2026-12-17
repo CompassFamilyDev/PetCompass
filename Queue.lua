@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Leveling queue: refills a loadout slot when its pet hits level 25.
 local ADDON, ns = ...
 local L = ns.L

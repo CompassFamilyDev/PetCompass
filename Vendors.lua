@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Pet vendors: parses vendor info from journal source texts, learns vendor
 -- positions when you open a merchant, and marks pets in the merchant window.
 local ADDON, ns = ...

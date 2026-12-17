@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Draggable minimap button.
 local ADDON, ns = ...
 local L = ns.L

@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 local ADDON, ns = ...
 local loc = GetLocale()
 if loc ~= "esES" and loc ~= "esMX" then return end
@@ -79,7 +79,7 @@ L.EXPORT            = "Exportar"
 L.IMPORT            = "Importar"
 L.IMPORT_DONE       = "%d ubicaciones nuevas importadas."
 L.IMPORT_BAD        = "No es una cadena de exportación de PetCompass."
-L.EXPORT_HINT       = "Ctrl+A, Ctrl+C para copiar – envíala en github.com/streamontobi/PetCompass"
+L.EXPORT_HINT       = "Ctrl+A, Ctrl+C para copiar – envíala en github.com/CompassFamilyDev/PetCompass"
 L.SHARE_TEXT        = "%d nuevas ubicaciones de mascotas recopiladas. ¿Prepararlas para compartir?"
 L.SHARE_LATER       = "Más tarde"
 L.IMPORT_HINT       = "Pega una cadena de PetCompass y pulsa Importar"

@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Minimap pins for learned pet spawn points + Blizzard "Track Pets".
 local ADDON, ns = ...
 local C = ns.Collection

@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Zone tracker: wild pets of the current zone and your collection state.
 local ADDON, ns = ...
 local L = ns.L

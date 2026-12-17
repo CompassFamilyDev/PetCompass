@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Pet journal: groups duplicate pets of a species into one expandable entry
 -- and adds a PetCompass button.
 local ADDON, ns = ...

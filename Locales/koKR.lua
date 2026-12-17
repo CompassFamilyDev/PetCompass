@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 local ADDON, ns = ...
 local loc = GetLocale()
 if loc ~= "koKR" then return end
@@ -79,7 +79,7 @@ L.EXPORT            = "내보내기"
 L.IMPORT            = "가져오기"
 L.IMPORT_DONE       = "새 위치 %d개를 가져왔습니다."
 L.IMPORT_BAD        = "PetCompass 내보내기 문자열이 아닙니다."
-L.EXPORT_HINT       = "Ctrl+A, Ctrl+C로 복사 – github.com/streamontobi/PetCompass 에 제출"
+L.EXPORT_HINT       = "Ctrl+A, Ctrl+C로 복사 – github.com/CompassFamilyDev/PetCompass 에 제출"
 L.SHARE_TEXT        = "새 애완동물 위치 %d개를 모았습니다. 공유용으로 준비할까요?"
 L.SHARE_LATER       = "나중에"
 L.IMPORT_HINT       = "PetCompass 문자열을 붙여 넣고 가져오기를 누르세요"

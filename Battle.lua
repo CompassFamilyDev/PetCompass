@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Battle helper: enemy team with counters, quality and capture hints.
 local ADDON, ns = ...
 local L = ns.L

@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Learned spawn points of wild pets. Stored per mapID and species as packed
 -- coordinates: floor(x*1000)*10000 + floor(y*1000).
 local ADDON, ns = ...

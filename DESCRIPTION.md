@@ -119,5 +119,5 @@ PetCompass lernt beim Spielen neue Fundorte und Händler. Exportiere sie im Spie
 
 ---
 
-**GitHub:** github.com/streamontobi/PetCompass
-© streamontobi – All Rights Reserved
+**GitHub:** github.com/CompassFamilyDev/PetCompass
+© CompassFamilyDev – All Rights Reserved

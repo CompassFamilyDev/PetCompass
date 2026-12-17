@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Teams: save/load loadouts, link teams to NPCs.
 local ADDON, ns = ...
 local L = ns.L

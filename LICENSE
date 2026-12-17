@@ -1,5 +1,42 @@
-Copyright (c) 2026 streamontobi. All Rights Reserved.
+CompassFamily - World of Warcraft addons
+Copyright (c) 2026 CompassFamilyDev (streamontobi and ChriBiss).
+All Rights Reserved.
 
-This add-on, its code and its data files may not be copied, modified,
-redistributed or republished without prior written permission.
-Downloading and using it in World of Warcraft is permitted.
+CompassFamilyDev is the joint name under which the developers streamontobi and
+ChriBiss (the "Authors") publish their work on GitHub and CurseForge:
+  https://github.com/CompassFamilyDev
+  https://www.curseforge.com/members/compassfamilydev/projects
+
+This software, including its source code, data files, scripts, graphics and
+documentation (the "Software"), is the exclusive property of the Authors.
+
+The source code is published for transparency only. No license is granted.
+Without prior written permission of the Authors you may NOT:
+  - copy, modify, merge, translate or create derivative works of the Software,
+  - redistribute, publish, sublicense, sell or upload the Software or any part
+    of it, including to addon platforms such as CurseForge, Wago or WoWInterface,
+  - use the Software, its graphics or its data collection scripts in other
+    projects.
+
+Players may download and use the official releases of the addon from the
+official distribution channels, free of charge, for personal use in
+World of Warcraft.
+
+Third-party material included in the Software is not covered by this notice.
+It remains the property of its respective owners and keeps its own license;
+where such material is included, it is listed in CREDITS.md.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+World of Warcraft is a trademark of Blizzard Entertainment, Inc. The Software
+is not affiliated with or endorsed by Blizzard Entertainment.
+
+---
+
+Alle Rechte vorbehalten. CompassFamilyDev ist der gemeinsame Name der Entwickler
+streamontobi und ChriBiss. Der Quellcode ist nur zur Transparenz einsehbar.
+Kopieren, Verändern, Weiterverbreiten oder Veröffentlichen - ganz oder in
+Teilen - ist ohne schriftliche Genehmigung der Autoren nicht erlaubt.
+Spieler dürfen die offiziellen Versionen kostenlos herunterladen und privat in
+World of Warcraft nutzen. Enthaltenes Material Dritter behält seine eigene
+Lizenz und ist, falls vorhanden, in CREDITS.md aufgeführt.

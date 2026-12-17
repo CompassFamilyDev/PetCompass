@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Bundles newly learned spawn points / vendors. Once enough have piled up
 -- since the last export, a small notice offers to prepare the export string.
 local ADDON, ns = ...

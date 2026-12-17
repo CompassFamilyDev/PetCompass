@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 local ADDON, ns = ...
 local loc = GetLocale()
 if loc ~= "ruRU" then return end
@@ -79,7 +79,7 @@ L.EXPORT            = "Экспорт"
 L.IMPORT            = "Импорт"
 L.IMPORT_DONE       = "Импортировано новых мест: %d."
 L.IMPORT_BAD        = "Это не строка экспорта PetCompass."
-L.EXPORT_HINT       = "Ctrl+A, Ctrl+C — копировать; отправить: github.com/streamontobi/PetCompass"
+L.EXPORT_HINT       = "Ctrl+A, Ctrl+C — копировать; отправить: github.com/CompassFamilyDev/PetCompass"
 L.SHARE_TEXT        = "Собрано новых мест питомцев: %d. Подготовить для отправки?"
 L.SHARE_LATER       = "Позже"
 L.IMPORT_HINT       = "Вставьте строку PetCompass и нажмите «Импорт»"

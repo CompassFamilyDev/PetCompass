@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Main window: sidebar navigation with Overview, Teams, Leveling, Map, Options.
 local ADDON, ns = ...
 local L = ns.L

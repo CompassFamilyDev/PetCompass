@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- World map: pet spawn pins, vendor pins and a PetCompass info panel.
 local ADDON, ns = ...
 local L = ns.L

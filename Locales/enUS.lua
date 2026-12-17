@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- English base strings. Every other locale overrides only what it translates;
 -- anything missing falls back to these.
 local ADDON, ns = ...
@@ -82,7 +82,7 @@ local L = {
   IMPORT            = "Import",
   IMPORT_DONE       = "%d new locations imported.",
   IMPORT_BAD        = "This is not a PetCompass export string.",
-  EXPORT_HINT       = "Ctrl+A, Ctrl+C to copy - submit at github.com/streamontobi/PetCompass",
+  EXPORT_HINT       = "Ctrl+A, Ctrl+C to copy - submit at github.com/CompassFamilyDev/PetCompass",
   SHARE_TEXT        = "%d new pet locations collected. Prepare them for sharing?",
   SHARE_LATER       = "Later",
   IMPORT_HINT       = "Paste a PetCompass string, then click Import",

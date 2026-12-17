@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Wowhead links in the client language + a small copy dialog.
 local ADDON, ns = ...
 local L = ns.L

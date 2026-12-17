@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 local ADDON, ns = ...
 local loc = GetLocale()
 if loc ~= "zhCN" then return end
@@ -79,7 +79,7 @@ L.EXPORT            = "导出"
 L.IMPORT            = "导入"
 L.IMPORT_DONE       = "已导入%d个新位置。"
 L.IMPORT_BAD        = "这不是PetCompass导出字符串。"
-L.EXPORT_HINT       = "Ctrl+A、Ctrl+C复制——提交至 github.com/streamontobi/PetCompass"
+L.EXPORT_HINT       = "Ctrl+A、Ctrl+C复制——提交至 github.com/CompassFamilyDev/PetCompass"
 L.SHARE_TEXT        = "已收集 %d 个新的战斗宠物位置。要准备分享吗？"
 L.SHARE_LATER       = "稍后"
 L.IMPORT_HINT       = "粘贴PetCompass字符串，然后点击导入"

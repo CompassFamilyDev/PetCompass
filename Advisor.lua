@@ -1,4 +1,4 @@
--- PetCompass - Copyright (c) streamontobi. All Rights Reserved.
+-- PetCompass - Copyright (c) CompassFamilyDev. All Rights Reserved.
 -- Team advisor: rates your pets against an enemy team (attack type vs.
 -- family, incoming damage, level, quality, health), picks abilities and
 -- suggests the best team. Only runs when asked (targeting / button / battle).
