@@ -1,5 +1,9 @@
 # PetCompass Changelog
 
+## v1.7 (2026-12-24)
+
+- Updated license / Lizenz aktualisiert
+
 ## v1.6 (2026-12-17)
 
 - Author is now CompassFamilyDev / Autor ist jetzt CompassFamilyDev
