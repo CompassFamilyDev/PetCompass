@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
+    inputs:
+      curseforge:
+        description: "Auf CurseForge hochladen? (aus = nur GitHub-Release, zum Testen)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -48,11 +53,12 @@ jobs:
           git tag "${{ steps.rel.outputs.version }}"
           git push origin "HEAD:${{ github.ref_name }}" --tags
 
-      - name: Package and upload to CurseForge
+      - name: Package (CurseForge on manual run only if ticked)
         if: steps.data.outputs.changed == 'true'
         uses: BigWigsMods/packager@v2
         with:
           args: -p ${{ vars.CF_PROJECT_ID }}
         env:
-          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          # manual run: upload to CurseForge only if the box was ticked; the daily run always uploads
+          CF_API_KEY: ${{ (github.event_name != 'workflow_dispatch' || inputs.curseforge) && secrets.CF_API_KEY || '' }}
           GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}

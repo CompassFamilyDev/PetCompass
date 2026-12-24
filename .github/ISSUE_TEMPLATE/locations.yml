@@ -8,6 +8,9 @@ body:
       value: |
         In game: open PetCompass → **Map** → **Export**, press Ctrl+A, Ctrl+C and paste it below.
         Im Spiel: PetCompass öffnen → **Karte** → **Exportieren**, Strg+A, Strg+C und unten einfügen.
+
+        By submitting, you allow CompassFamilyDev (streamontobi and ChriBiss) to use, change and publish the submitted data in their addons and repositories, free of charge and without time limit.
+        Mit dem Einsenden erlaubst du CompassFamilyDev (streamontobi und ChriBiss), die eingereichten Daten kostenlos und zeitlich unbegrenzt in ihren Addons und Repositories zu nutzen, zu ändern und zu veröffentlichen.
   - type: textarea
     id: export
     attributes:
