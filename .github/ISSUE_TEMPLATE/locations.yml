@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        In game: open PetCompass → **Map** → **Export**, press Ctrl+A, Ctrl+C and paste it below.
-        Im Spiel: PetCompass öffnen → **Karte** → **Exportieren**, Strg+A, Strg+C und unten einfügen.
+        In game: open PetCompass → **Map** → **Report locations**. That link fills in the field below, just submit.
+        Im Spiel: PetCompass öffnen → **Karte** → **Fundorte melden**. Der Link füllt das Feld unten aus, nur noch absenden.
 
         By submitting, you allow CompassFamilyDev (streamontobi and ChriBiss) to use, change and publish the submitted data in their addons and repositories, free of charge and without time limit.
         Mit dem Einsenden erlaubst du CompassFamilyDev (streamontobi und ChriBiss), die eingereichten Daten kostenlos und zeitlich unbegrenzt in ihren Addons und Repositories zu nutzen, zu ändern und zu veröffentlichen.
@@ -15,7 +15,7 @@ body:
     id: export
     attributes:
       label: Export string / Exportstring
-      description: Starts with PC3| / Beginnt mit PC3|
+      description: Starts with PC4| / Beginnt mit PC4|
       render: text
     validations:
       required: true

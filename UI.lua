@@ -446,55 +446,6 @@ end
 ---------------------------------------------------------------------------
 -- Map
 ---------------------------------------------------------------------------
-local dialog
-local function ShowDialog(mode)
-  if not dialog then
-    dialog = S.Frame(UIParent, S.BG, S.ACCENT, "PetCompassDataDialog")
-    dialog:SetSize(460, 260)
-    dialog:SetPoint("CENTER")
-    dialog:SetFrameStrata("FULLSCREEN_DIALOG")
-    dialog:EnableMouse(true)
-    dialog.hint = S.Text(dialog, 11, S.DIM)
-    dialog.hint:SetPoint("TOPLEFT", 14, -12)
-    local box = S.Frame(dialog, S.BG2, S.BORDER)
-    box:SetPoint("TOPLEFT", 12, -32)
-    box:SetPoint("BOTTOMRIGHT", -12, 48)
-    local edit = CreateFrame("EditBox", nil, box)
-    edit:SetMultiLine(true)
-    edit:SetAutoFocus(true)
-    edit:SetFontObject(ChatFontSmall)
-    edit:SetPoint("TOPLEFT", 8, -8)
-    edit:SetPoint("BOTTOMRIGHT", -8, 8)
-    edit:SetScript("OnEscapePressed", function() dialog:Hide() end)
-    dialog.edit = edit
-    dialog.ok = S.Button(dialog, L.IMPORT, 120, 26, "accent")
-    dialog.ok:SetPoint("BOTTOMRIGHT", dialog, "BOTTOM", -4, 12)
-    dialog.ok:SetScript("OnClick", function()
-      ns.Spawns:Import(edit:GetText())
-      dialog:Hide()
-    end)
-    dialog.close = S.Button(dialog, L.CLOSE, 120, 26)
-    dialog.close:SetPoint("BOTTOMLEFT", dialog, "BOTTOM", 4, 12)
-    dialog.close:SetScript("OnClick", function() dialog:Hide() end)
-    tinsert(UISpecialFrames, "PetCompassDataDialog")
-  end
-  if mode == "export" then
-    dialog.hint:SetText(L.EXPORT_HINT)
-    ns.Share:Reset()
-    dialog.edit:SetText(ns.Spawns:Export())
-    dialog.edit:HighlightText()
-    dialog.ok:Hide()
-  else
-    dialog.hint:SetText(L.IMPORT_HINT)
-    dialog.edit:SetText("")
-    dialog.ok:Show()
-  end
-  dialog:Show()
-  dialog.edit:SetFocus()
-end
-
-ns.ShowDataDialog = ShowDialog
-
 local function BuildMap(page)
   local card = S.Card(page, L.NAV_MAP)
   card:SetSize(CW, 202)
@@ -521,12 +472,12 @@ local function BuildMap(page)
   data.info:SetPoint("RIGHT", -14, 0)
   data.info:SetWordWrap(true)
   data.info:SetText(L.MAP_INFO)
-  local exp = S.Button(data, L.EXPORT, 120, 26)
-  exp:SetPoint("BOTTOMLEFT", 14, 12)
-  exp:SetScript("OnClick", function() ShowDialog("export") end)
-  local imp = S.Button(data, L.IMPORT, 120, 26, "accent")
-  imp:SetPoint("LEFT", exp, "RIGHT", 8, 0)
-  imp:SetScript("OnClick", function() ShowDialog("import") end)
+  local send = S.Button(data, L.SUBMIT_GITHUB, 170, 26, "accent")
+  send:SetPoint("BOTTOMLEFT", 14, 12)
+  send:SetScript("OnClick", function() ns.Share:Submit() end)
+  local guild = S.Button(data, L.SYNC_BUTTON, 170, 26)
+  guild:SetPoint("LEFT", send, "RIGHT", 8, 0)
+  guild:SetScript("OnClick", function() ns.Sync:Ask() end)
 
   function page:Refresh()
     local points, species, vendors = ns.Spawns:Stats()

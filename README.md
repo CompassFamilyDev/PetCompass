@@ -22,7 +22,7 @@ World of Warcraft: Midnight · Retail
 ## Data sources
 
 - [Blizzard Battle.net API](https://develop.battle.net) – list of battle pets, checked daily
-- Community – pet locations and vendors. Export yours in game (**Map → Export**) and [submit them here](https://github.com/CompassFamilyDev/PetCompass/issues/new?template=locations.yml).
+- Community – pet locations and vendors. In game, **Map → Report locations** gives you a GitHub link with your locations already filled in (or a text for a CurseForge comment). **Sync with guild** exchanges new locations with guild members who use PetCompass, so one of you can report them all.
 - World of Warcraft game client – pet names, sources and texts
 
 Only public data is used. PetCompass is not affiliated with Blizzard Entertainment or Wowhead.

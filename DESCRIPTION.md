@@ -54,7 +54,7 @@ PetCompass brings everything a pet collector and pet battler needs into one clea
 Pet data is updated automatically and ships with regular addon updates. Nothing is synced while you play – data is only loaded when a feature actually needs it.
 
 ### Help improve the map
-PetCompass learns new pet locations and vendors while you play. Export them in game (**Map → Export**) and submit them on GitHub – they will be part of the next update for everyone.
+PetCompass learns new pet locations and vendors while you play. In game, **Map → Report locations** gives you a filled-in GitHub link (or a text for a CurseForge comment) – they will be part of the next update for everyone.
 
 ### Commands
 - `/petc` – open the window
@@ -110,7 +110,7 @@ PetCompass vereint alles, was Sammler und Haustierkämpfer brauchen, in einem ü
 Die Haustierdaten werden automatisch aktualisiert und kommen mit den normalen Addon-Updates. Im Spiel wird nichts dauerhaft synchronisiert – Daten werden nur geladen, wenn eine Funktion sie wirklich braucht.
 
 ### Hilf mit, die Karte zu füllen
-PetCompass lernt beim Spielen neue Fundorte und Händler. Exportiere sie im Spiel (**Karte → Exportieren**) und reiche sie auf GitHub ein – im nächsten Update sind sie für alle dabei.
+PetCompass lernt beim Spielen neue Fundorte und Händler. Im Spiel gibt dir **Karte → Fundorte melden** einen fertig ausgefüllten GitHub-Link (oder einen Text für einen CurseForge-Kommentar) – im nächsten Update sind sie für alle dabei.
 
 ### Befehle
 - `/petc` – Fenster öffnen

@@ -34,6 +34,7 @@ Collection.lua
 Spawns.lua
 Vendors.lua
 Share.lua
+Sync.lua
 Teams.lua
 Queue.lua
 Zone.lua

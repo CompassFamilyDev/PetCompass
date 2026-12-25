@@ -53,7 +53,7 @@ function Sp:Get(mapID)
   return out
 end
 
-function Sp:Add(mapID, speciesID, x, y)
+function Sp:Add(mapID, speciesID, x, y, keepOld)
   if not (mapID and speciesID and x and y) or x <= 0 or y <= 0 or x >= 1 or y >= 1 then return false end
   local known = self:Get(mapID)
   for _, p in ipairs(known and known[speciesID] or {}) do
@@ -65,7 +65,10 @@ function Sp:Add(mapID, speciesID, x, y)
   local list = m[speciesID]
   if not list then list = {}; m[speciesID] = list end
   merged[mapID] = nil
-  if #list >= MAX_POINTS then table.remove(list, 1) end
+  if #list >= MAX_POINTS then
+    if keepOld then return false end
+    table.remove(list, 1)
+  end
   table.insert(list, pack(x, y))
   return true
 end
@@ -134,25 +137,139 @@ local function checksum(s)
 end
 Sp.Checksum = checksum
 
-function Sp:Export()
+-- is this point already part of the addon's own data?
+local function isShipped(mapID, id, p)
+  local shipped = ns.Data and ns.Data.spawns and ns.Data.spawns[mapID]
+  local pts = shipped and (";" .. shipped):match(";" .. id .. ":([%d,]+)")
+  if not pts then return false end
+  local x, y = unpackP(p)
+  for q in pts:gmatch("%d+") do
+    local qx, qy = unpackP(tonumber(q))
+    if (qx - x) ^ 2 + (qy - y) ^ 2 < MIN_DIST2 then return true end
+  end
+  return false
+end
+
+local function sortedPoints(newOnly)
   local parts = {}
   for mapID, m in pairs(ns.db.spawns) do
     for id, list in pairs(m) do
+      if newOnly then
+        local new = {}
+        for _, p in ipairs(list) do
+          if not isShipped(mapID, id, p) then new[#new + 1] = p end
+        end
+        list = new
+      end
       if #list > 0 then
         table.insert(parts, mapID .. ":" .. id .. ":" .. table.concat(list, ","))
       end
     end
   end
   table.sort(parts)
-  local payload = table.concat(parts, ";") .. "|V|" .. ns.Vendors:Export()
-  -- PC3|installID:exportNo:checksum|payload - lets the submission bot tell a
-  -- genuine, unmodified export from a typo, a truncated paste or a duplicate
+  return parts
+end
+
+local function installID()
   local sh = ns.db.share
   if not sh.installID or sh.installID == 0 then
     sh.installID = math.random(100000000, 999999999)
   end
+  return sh.installID
+end
+
+local function sign(payload)
+  -- PC3|installID:exportNo:checksum|payload - lets the submission bot tell a
+  -- genuine, unmodified export from a typo, a truncated paste or a duplicate
+  local sh = ns.db.share
   sh.seq = (sh.seq or 0) + 1
-  return ("PC3|%d:%d:%d|%s"):format(sh.installID, sh.seq, checksum(payload), payload)
+  return ("PC3|%d:%d:%d|%s"):format(installID(), sh.seq, checksum(payload), payload)
+end
+
+function Sp:Export()
+  return sign(table.concat(sortedPoints(), ";") .. "|V|" .. ns.Vendors:Export())
+end
+
+local function newVendors()
+  local out = {}
+  local shipped = ns.Data and ns.Data.vendors or {}
+  for entry in ns.Vendors:Export():gmatch("[^;]+") do
+    local npc, species = entry:match("^(%d+):.*:([%d,]*)$")
+    local known = shipped[tonumber(npc)]
+    local new = not known
+    if known then
+      local have = "," .. (known:match("([%d,]*)$")) .. ","
+      for id in species:gmatch("%d+") do
+        if not have:find("," .. id .. ",", 1, true) then new = true end
+      end
+    end
+    if new then out[#out + 1] = entry end
+  end
+  return out
+end
+
+-- point and vendor entries the addon does not ship yet
+function Sp:NewEntries()
+  return sortedPoints(true), newVendors()
+end
+
+-- One report that fits into one GitHub link:
+--   PC4|installID:exportNo:checksum|base64url(deflate(payload))
+-- fits(str) says whether the string is short enough. If not everything fits,
+-- entries that were never reported go first and the rest follows next time.
+-- Data the addon already ships is left out. Returns nil if there is nothing new,
+-- otherwise the string, whether new entries have to wait, and a function to
+-- call once the player has copied it.
+function Sp:ExportReport(fits)
+  local sh = ns.db.share
+  local sent = sh.sent or {}
+  local fresh, old = {}, {}
+  local function add(entry, isVendor)
+    local list = sent[entry] and old or fresh
+    list[#list + 1] = { entry, isVendor }
+  end
+  for _, entry in ipairs(sortedPoints(true)) do add(entry) end
+  for _, entry in ipairs(newVendors()) do add(entry, true) end
+  local nFresh = #fresh
+  for _, e in ipairs(old) do fresh[#fresh + 1] = e end
+  if #fresh == 0 then return nil end
+
+  local seq = (sh.seq or 0) + 1
+  local function build(n)
+    local points, vendors = {}, {}
+    for i = 1, n do
+      local list = fresh[i][2] and vendors or points
+      list[#list + 1] = fresh[i][1]
+    end
+    table.sort(points)
+    table.sort(vendors)
+    local payload = table.concat(points, ";") .. "|V|" .. table.concat(vendors, ";")
+    local packed = C_EncodingUtil.EncodeBase64(C_EncodingUtil.CompressString(payload, Enum.CompressionMethod.Deflate))
+    packed = packed:gsub("%+", "-"):gsub("/", "_"):gsub("=", "")
+    return ("PC4|%d:%d:%d|%s"):format(installID(), seq, checksum(payload), packed)
+  end
+
+  local n, str = #fresh, build(#fresh)
+  if not fits(str) then
+    local lo, hi = 1, #fresh - 1   -- largest number of entries that still fits
+    while lo < hi do
+      local mid = math.ceil((lo + hi) / 2)
+      if fits(build(mid)) then lo = mid else hi = mid - 1 end
+    end
+    n, str = lo, build(lo)
+  end
+  local total = #fresh
+  local function commit()
+    sh.seq = seq
+    if n < total then
+      if nFresh == 0 then sent = {} end   -- everything was reported once: start over
+      for i = 1, n do sent[fresh[i][1]] = true end
+      sh.sent = sent
+    else
+      sh.sent = nil
+    end
+  end
+  return str, n < nFresh, commit
 end
 
 function Sp:Import(str)

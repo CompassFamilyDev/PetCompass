@@ -240,7 +240,24 @@ function V:Export()
     table.insert(parts, ("%d:%d:%d:%d::%s"):format(npcID, v.mapID, math.floor(v.x * 1000 + 0.5),
       math.floor(v.y * 1000 + 0.5), table.concat(v.species or {}, ",")))
   end
+  table.sort(parts)   -- same data = same checksum, so the bot spots duplicates
   return table.concat(parts, ";")
+end
+
+-- a vendor / species heard from a guild member; returns 1 if it was new
+function V:Learn(npcID, mapID, x, y, speciesID)
+  local v = ns.db.vendors[npcID]
+  if not v then
+    ns.db.vendors[npcID] = { mapID = mapID, x = x, y = y, species = { speciesID } }
+    return 1
+  end
+  v.species = v.species or {}
+  for _, id in ipairs(v.species) do
+    if id == speciesID then return 0 end
+  end
+  if #v.species >= 40 then return 0 end
+  table.insert(v.species, speciesID)
+  return 1
 end
 
 function V:Import(str)
