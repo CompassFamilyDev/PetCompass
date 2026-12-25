@@ -3,4 +3,5 @@
 local ADDON, ns = ...
 ns.Data = ns.Data or {}
 ns.Data.vendors = {
+  [276365] = "2393:394:799:4928",
 }

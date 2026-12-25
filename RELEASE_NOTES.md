@@ -1,6 +1,7 @@
-# PetCompass v1.8
+# PetCompass v1.9
 
-- Report and guild sync for pet locations / Fundorte melden und mit der Gilde abgleichen
+- Map page shows only new locations, fixes double counting / Kartenseite zeigt nur neue Fundorte, doppelte Zählung behoben
 
 ### Pet data / Haustierdaten
-- +6 pet locations in 2 zones / +6 Fundorte in 2 Zonen
+- +7 pet locations in 4 zones / +7 Fundorte in 4 Zonen
+- +1 pet vendors / +1 Haustierhändler
