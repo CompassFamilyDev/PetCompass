@@ -480,8 +480,7 @@ local function BuildMap(page)
   guild:SetScript("OnClick", function() ns.Sync:Ask() end)
 
   function page:Refresh()
-    local points, species, vendors = ns.Spawns:Stats()
-    data.stats:SetText(L.MAP_STATS:format(points, species, vendors))
+    data.stats:SetText(L.MAP_STATS:format(ns.Spawns:NewStats()))
   end
   ns:Listen("SPAWNS_CHANGED", function() if page:IsVisible() then page:Refresh() end end)
 end
@@ -629,7 +628,7 @@ local function Build()
   brand:SetText("|cff4fc3f7Pet|rCompass")
   local ver = S.Text(side, 10, S.DIM)
   ver:SetPoint("BOTTOMLEFT", logo, "BOTTOMRIGHT", 10, 1)
-  ver:SetText("v" .. ns.version .. "  ·  " .. L.DATA_VERSION:format(ns.Data and ns.Data.version or "?"))
+  ver:SetText("v" .. ns.version .. " · " .. (ns.Data and ns.Data.version or "?"))   -- the sidebar is narrow
 
   for i, nav in ipairs(NAV) do
     local b = S.Button(side, "", SIDEBAR - 16, 36, "nav")

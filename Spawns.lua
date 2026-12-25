@@ -22,6 +22,19 @@ local function secret(v)
   return issecretvalue and issecretvalue(v)
 end
 
+-- is this point already part of the addon's own data?
+local function isShipped(mapID, id, p)
+  local shipped = ns.Data and ns.Data.spawns and ns.Data.spawns[mapID]
+  local pts = shipped and (";" .. shipped):match(";" .. id .. ":([%d,]+)")
+  if not pts then return false end
+  local x, y = unpackP(p)
+  for q in pts:gmatch("%d+") do
+    local qx, qy = unpackP(tonumber(q))
+    if (qx - x) ^ 2 + (qy - y) ^ 2 < MIN_DIST2 then return true end
+  end
+  return false
+end
+
 -- shipped data (Data/Spawns.lua) is decoded per map the first time that map
 -- is needed, merged with what this account learned, and cached.
 local merged = {}
@@ -46,7 +59,10 @@ function Sp:Get(mapID)
     for sid, l in pairs(learned) do
       local t = out[sid] or {}
       out[sid] = t
-      for _, p in ipairs(l) do t[#t + 1] = p end
+      for _, p in ipairs(l) do
+        -- own finds that an update already ships would show up twice
+        if not isShipped(mapID, sid, p) then t[#t + 1] = p end
+      end
     end
   end
   merged[mapID] = out or false
@@ -104,28 +120,6 @@ ns:On("PET_BATTLE_OPENING_START", function()
   end
 end)
 
--- totals over shipped + learned data (only called when the map page opens)
-function Sp:Stats()
-  local points, species = 0, {}
-  for mapID in pairs(ns.Data.spawns or {}) do
-    for sid, pts in ns.Data.spawns[mapID]:gmatch("(%d+):([%d,]+)") do
-      species[tonumber(sid)] = true
-      local _, n = pts:gsub("%d+", "")
-      points = points + n
-    end
-  end
-  for _, m in pairs(ns.db.spawns) do
-    for id, list in pairs(m) do
-      species[id] = true
-      points = points + #list
-    end
-  end
-  local n, v = 0, 0
-  for _ in pairs(species) do n = n + 1 end
-  for _ in ns.Vendors:All() do v = v + 1 end
-  return points, n, v
-end
-
 ---------------------------------------------------------------------------
 -- Export / import:  PC2|mapID:speciesID:p,p,p;...|V|npcID:mapID:x:y:name:sp,sp;...
 ---------------------------------------------------------------------------
@@ -136,19 +130,6 @@ local function checksum(s)
   return h
 end
 Sp.Checksum = checksum
-
--- is this point already part of the addon's own data?
-local function isShipped(mapID, id, p)
-  local shipped = ns.Data and ns.Data.spawns and ns.Data.spawns[mapID]
-  local pts = shipped and (";" .. shipped):match(";" .. id .. ":([%d,]+)")
-  if not pts then return false end
-  local x, y = unpackP(p)
-  for q in pts:gmatch("%d+") do
-    local qx, qy = unpackP(tonumber(q))
-    if (qx - x) ^ 2 + (qy - y) ^ 2 < MIN_DIST2 then return true end
-  end
-  return false
-end
 
 local function sortedPoints(newOnly)
   local parts = {}
@@ -211,6 +192,19 @@ end
 -- point and vendor entries the addon does not ship yet
 function Sp:NewEntries()
   return sortedPoints(true), newVendors()
+end
+
+-- for the map page: only what is new (not shipped with the addon yet)
+function Sp:NewStats()
+  local entries, vendors = self:NewEntries()
+  local points, species, n = 0, {}, 0
+  for _, entry in ipairs(entries) do
+    local id, list = entry:match("^%d+:(%d+):([%d,]+)$")
+    if not species[id] then species[id], n = true, n + 1 end
+    local _, count = list:gsub("%d+", "")
+    points = points + count
+  end
+  return points, n, #vendors
 end
 
 -- One report that fits into one GitHub link:
